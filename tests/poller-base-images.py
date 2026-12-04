@@ -9,7 +9,7 @@ import tempfile
 root = Path(__file__).resolve().parents[1]
 real_git = shutil.which('git')
 base_digests = {version: 'sha256:' + letter * 64 for version, letter in
-                [('8.1', 'a'), ('8.2', 'b'), ('8.3', 'c'), ('8.4', 'd')]}
+                [('8.1', 'a'), ('8.2', 'b'), ('8.3', 'c'), ('8.4', 'd'), ('8.5', 'f')]}
 frankenphp_digest = 'sha256:' + 'e' * 64
 timestamp = '2026-11-25T00:00:00Z'
 
