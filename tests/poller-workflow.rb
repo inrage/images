@@ -16,6 +16,7 @@ raise 'Incorrect token scope' unless options['owner'] == 'inrage' && options['re
 permissions = options.select { |key, _| key.start_with?('permission-') }
 raise 'Excessive App permissions' unless permissions == { 'permission-contents' => 'write' }
 raise 'Unexpected workflow permissions' unless workflow['permissions'] == { 'contents' => 'read' }
+raise 'Overlapping update runs' unless workflow['concurrency'] == { 'group' => 'update', 'cancel-in-progress' => false }
 
 { 'images' => 'docker-php', 'stability-tags' => '${{ matrix.script }}', 'tools' => 'docker-wordpress' }.each do |name, repository|
   job = workflow.fetch('jobs').fetch(name)
