@@ -13,7 +13,7 @@ update_tool_version() {
   echo "Checking WP-CLI version"
   echo "============================"
 
-  latest_wpcli=$(curl -s "https://api.github.com/repos/wp-cli/wp-cli/releases/latest" | jq -r '.tag_name' | sed 's/^v//')
+  latest_wpcli=$(curl -fsS -H "Authorization: Bearer ${GITHUB_TOKEN}" "https://api.github.com/repos/wp-cli/wp-cli/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//')
   current_wpcli=$(jq -r '.wpCliVersion' versions.json)
 
   if [[ -z "${latest_wpcli}" ]]; then
